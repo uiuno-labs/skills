@@ -1,0 +1,12 @@
+{
+  "name": "uiuno",
+  "description": "Uiuno's skills for AI agents",
+  "owner": { "name": "Uiuno", "url": "https://uiuno.com" },
+  "plugins": [
+    {
+      "name": "uiuno",
+      "source": "./",
+      "description": "Find, install, publish and change shadcn/ui components on Uiuno."
+    }
+  ]
+}

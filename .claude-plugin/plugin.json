@@ -1,0 +1,11 @@
+{
+  "name": "uiuno",
+  "displayName": "Uiuno",
+  "version": "1.0.0",
+  "description": "Find, install, publish and change shadcn/ui components on Uiuno, the shadcn/ui workspace for humans and AI agents.",
+  "author": { "name": "Uiuno", "url": "https://uiuno.com" },
+  "homepage": "https://uiuno.com",
+  "repository": "https://github.com/uiuno-labs/skills",
+  "license": "MIT",
+  "keywords": ["shadcn", "shadcn-ui", "registry", "components", "uiuno"]
+}
