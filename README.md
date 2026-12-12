@@ -15,7 +15,7 @@ Pick the way that fits your agent. Every method installs the same skill.
 Works with Claude Code, Codex, Cursor, Grok Build, GitHub Copilot, Gemini CLI, OpenCode and [many more agents](https://github.com/vercel-labs/skills#supported-agents).
 
 ```bash
-npx skills add uiuno.com
+npx skills add https://uiuno.com
 ```
 
 Add `-a claude-code` (or `codex`, `grok`, `github-copilot`, `gemini-cli`, `opencode`) to pick the agent, and `-g` to install it for every project. `npx skills add uiuno-labs/skills` installs the same skill from this repository.
