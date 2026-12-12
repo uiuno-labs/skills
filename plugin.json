@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "uiuno",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Find, install, publish and change shadcn/ui components on Uiuno, the shadcn/ui workspace for humans and AI agents.",
   "author": { "name": "Uiuno", "url": "https://uiuno.com" },
   "homepage": "https://uiuno.com",

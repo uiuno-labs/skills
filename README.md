@@ -24,10 +24,10 @@ Add `-a claude-code` (or `codex`, `grok`, `github-copilot`, `gemini-cli`, `openc
 
 ```bash
 claude plugin marketplace add uiuno-labs/skills
-claude plugin install uiuno@uiuno
+claude plugin install uiuno@uiuno-labs
 ```
 
-Or in Claude Code, run `/plugin marketplace add uiuno-labs/skills`, then `/plugin install uiuno@uiuno`.
+Or in Claude Code, run `/plugin marketplace add uiuno-labs/skills`, then `/plugin install uiuno@uiuno-labs`.
 
 ### GitHub CLI
 
@@ -71,7 +71,7 @@ Private and premium components need an [access token](https://uiuno.com/docs/get
 
 ## Updates
 
-Run `npx skills update`, `gh skill update` or `claude plugin update uiuno@uiuno`, depending on how you installed it.
+Run `npx skills update`, `gh skill update` or `claude plugin update uiuno@uiuno-labs`, depending on how you installed it.
 
 ## License
 
