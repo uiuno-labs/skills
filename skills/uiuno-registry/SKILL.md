@@ -94,7 +94,7 @@ When Uiuno's MCP tools are available (`get_my_registries`, `get_items_for_editin
 
 Without the MCP server, use the API. It takes the token only in `Authorization: Bearer` and refuses `?token=`.
 
-1. **Read** with `GET https://uiuno.com/r/{registry}/{name}.json?include=examples`. Always add `?include=examples`: without it, the examples, example-only dependencies and full docs are missing, and sending that back deletes them. The `ETag` header holds the version, like `"7"`.
+1. **Read** with `GET https://uiuno.com/r/{registry}/{name}.json`. It returns the whole component in the shape you send back: the example in `meta.example`, the full docs in `meta.readme`. The `ETag` header holds the version, like `"7"`.
 2. **Change** with `PATCH https://uiuno.com/api/v1/registries/{registry}/items/{name}`, the header `If-Match: "7"`, and the fields to replace. Each field replaces the stored one whole, so send the whole `files` list. `412` means the component changed since you read it: read it again and redo the change on the new version. `428` means `If-Match` was missing.
 3. **Create** with `POST` to the same URL. Only `type` is required. New components are private unless `visibility` says otherwise.
 4. **Delete** with `DELETE` to the same URL.
@@ -110,7 +110,8 @@ Drafts use `https://uiuno.com/api/v1/registries/drafts/items`. Full reference: `
 
 - Name Uiuno components in `registryDependencies` with their registry, like `@acme/button`. A bare name means a shadcn component.
 - Never add shadcn's bare `utils` to `registryDependencies`: it replaces the project's `@/lib/utils`. When the code needs a custom `cn` and the registry has its own `utils` component, list that one, like `@acme/utils`.
-- A primitive (`registry:ui`) is previewed through a `registry:example` file that renders it. Installs leave examples out. List dependencies only the example uses in `dependencies` and in `meta.exampleOnlyDeps`.
+- A primitive (`registry:ui`) is previewed through a `registry:example` file that renders it. Put the example in `meta.example`: its `files`, and the `dependencies` and `registryDependencies` only it uses. `files` holds only what installs, and a `registry:example` file there is refused.
+- Write the full docs, in Markdown, in `meta.readme`. Put a short plain-text step the user must do after the install, like an environment variable to set, in `meta.installNote` (up to 300 characters): the shadcn CLI prints it after the install. A top-level `docs` is ignored.
 - The API refuses `config`, `extends`, `devDependencies`, `envVars`, `font` and `tailwind`.
 - Design systems install on their own, before the components that use them.
 - Ask the user before running `shadcn add` with `--overwrite` on files that already exist.
